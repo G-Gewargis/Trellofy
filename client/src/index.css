@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+/* Define custom colors */
+@theme {
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+}
+
+/* Base body styles */
+body {
+    min-height: 100vh;
+}
+
+button, 
+[role="button"],
+a,
+.clickable {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+.dark {
+    background: rgba(30, 41, 59, 0.95);
+}
+
+
+.dark {
+    color: #475569;
+}
+
+/* Checkbox styling */
+.checkbox-complete {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #6366f1;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.checkbox-complete:checked {
+    background: #6366f1;
+    border-color: transparent;
+}
+
+.checkbox-complete:checked::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.checkbox-complete:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.4);
+}
+
+/* Dark mode toggle button */
+.dark-mode-toggle {
+    position: relative;
+    width: 56px;
+    height: 28px;
+    border-radius: 14px;
+    background: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    padding: 0;
+}
+
+.dark .dark-mode-toggle {
+    background: #334155;
+}
+
+.dark-mode-toggle::before {
+    content: '☀️';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.dark .dark-mode-toggle::before {
+    content: '🌙';
+    left: auto;
+    right: 4px;
+}
+
+.dark-mode-toggle .toggle-ball {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    top: 3px;
+    left: 3px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.dark .dark-mode-toggle .toggle-ball {
+    left: 31px;
+    background: #1e293b;
+}
+
+/* Theme transition */
+.dark-mode-toggle,
+body,
+nav {
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}
+
+/* Disabling placeholder animation from the draggable library to prevent stutter */
+[data-rfd-placeholder-context-id] {
+    transition: none !important;
+}
